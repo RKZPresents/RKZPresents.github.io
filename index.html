@@ -77,7 +77,27 @@ h2{
 .btn:hover{background:transparent;color:var(--key)}
 
 /* ---------- hero ---------- */
-.hero{padding-top:clamp(28px,5vw,64px)}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:min(88vh,860px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(20px,3vw,40px);
+}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:var(--stage)}
+.hero-bg video{width:100%;height:100%;object-fit:cover;opacity:.6}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,11,13,.6) 0%,rgba(11,11,13,.1) 38%,rgba(11,11,13,.85) 82%,var(--stage) 100%);
+}
+.bgctl{
+  position:absolute;right:var(--gutter);top:clamp(16px,3vw,28px);
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(11,11,13,.55);backdrop-filter:blur(6px);color:var(--dim);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;
+}
+.bgctl:hover{color:var(--ink);border-color:var(--dim)}
+.reelsec{padding-top:clamp(24px,4vw,48px)}
 .hero h1{
   margin:0;font-family:var(--display);font-weight:900;font-stretch:125%;
   text-transform:uppercase;line-height:.84;letter-spacing:-.02em;
@@ -236,11 +256,18 @@ h2{
 
 <main>
   <section class="hero" id="reel">
+    <div class="hero-bg" aria-hidden="true">
+      <video id="heroVideo" src="videos/venom-01.mp4" poster="videos/venom-01.jpg" muted loop playsinline autoplay preload="auto"></video>
+    </div>
     <h1 id="heroName"></h1>
     <div class="hero-row">
       <p id="heroLine"></p>
       <a class="btn" href="#contact">Contact me <span aria-hidden="true">→</span></a>
     </div>
+    <button class="bgctl" id="bgctl" type="button" aria-label="Pause background video">Pause</button>
+  </section>
+
+  <section class="reelsec" id="showreel">
     <div id="reelSlot"></div>
   </section>
 
@@ -383,6 +410,19 @@ document.title = SITE.name + " — 3D Animator";
 $("heroName").textContent = SITE.name;
 $("heroLine").textContent = SITE.line;
 $("reelSlot").append(slot(SITE.reel, "Your showreel goes here"));
+
+/* hero background video: pause button, and respect "reduce motion" */
+(function(){
+  const v = $("heroVideo"), b = $("bgctl");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const set = playing => { b.textContent = playing ? "Pause" : "Play";
+    b.setAttribute("aria-label", playing ? "Pause background video" : "Play background video"); };
+  if (reduce) { v.removeAttribute("autoplay"); v.pause(); set(false); }
+  else { v.play().then(() => set(true)).catch(() => set(false)); }
+  b.addEventListener("click", () => {
+    if (v.paused) { v.play(); set(true); } else { v.pause(); set(false); }
+  });
+})();
 
 function fillWorks(list, gridId, countId, label) {
   const grid = $(gridId);
