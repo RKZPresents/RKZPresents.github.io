@@ -144,8 +144,8 @@ h2{
 }
 .work figure{margin:0}
 .work figcaption{
-  display:flex;justify-content:space-between;align-items:baseline;
-  gap:12px;padding:12px 2px 0;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+  gap:8px 12px;padding:12px 2px 0;
 }
 .work figcaption strong{
   font-family:var(--display);font-stretch:110%;font-weight:800;
@@ -156,12 +156,58 @@ h2{
   text-transform:uppercase;color:var(--dim);white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
+.segbar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:12px;
+  padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.segplay{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--key);background:rgba(11,11,13,.6);
+  color:var(--key);font-size:12px;cursor:pointer;line-height:1;padding:0}
+.segplay:hover{background:var(--key);color:#0b0b0d}
+.segvol{flex:none!important;width:84px}
+.segmute{font-size:14px}
+.segfail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--key);text-decoration:none;background:var(--panel);z-index:3}
+.segbar input[type=range]{flex:1;min-width:0;accent-color:var(--key);cursor:pointer}
+.segtime{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.subhead{
+  display:flex;align-items:baseline;gap:14px;margin:44px 0 16px;
+  font-family:var(--display);font-stretch:110%;font-weight:800;
+  text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em;color:var(--ink);
+}
+.subhead span{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.1em;color:var(--dim)}
+.partlabel{
+  margin:22px 2px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--key);
+}
+.ytface{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.ytface img{width:100%;height:100%;object-fit:cover;display:block}
+.ytplay{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;
+  background:rgba(11,11,13,.7);border:2px solid var(--key)}
+.ytplay::after{content:"";position:absolute;left:27px;top:20px;border-left:20px solid var(--key);
+  border-top:13px solid transparent;border-bottom:13px solid transparent}
+.ytface:hover .ytplay{background:var(--key)}
+.ytface:hover .ytplay::after{border-left-color:#0b0b0d}
+.work figcaption a.yt{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--key);text-decoration:none;white-space:nowrap;
+  border-bottom:1px solid currentColor;
+}
+.work figcaption a.yt:hover{opacity:.75}
+.partgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media (min-width:720px){.partgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:1100px){.partgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.work figcaption .caplinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 16px}
 .grid.work{grid-template-columns:minmax(0,1fr)}
 @media (min-width:720px){
   .grid.work{grid-template-columns:repeat(2,minmax(0,1fr))}
   .work figure:first-child,.work figure.wide{grid-column:1/-1}
   .work figure:first-child figcaption strong{font-size:1.5rem}
 }
+.grid.chars figure:first-child,.grid.chars figure.wide{grid-column:auto}
+.grid.chars figure:first-child figcaption strong{font-size:1.05rem}
+@media (min-width:1100px){.grid.chars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.grid.chars.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.partlabel span{margin-left:12px;color:var(--dim);letter-spacing:.1em}
 .soon{
   grid-column:1/-1;margin:0;padding:28px 24px;
   border:1px dashed var(--line);border-radius:6px;
@@ -249,6 +295,7 @@ h2{
   <a href="#reel">Reel</a>
   <a href="#work">3D Work</a>
   <a href="#work2d">2D Work</a>
+  <a href="#team">Team</a>
   <a href="#about">About</a>
   <a href="#services">Services</a>
   <a href="#contact">Contact</a>
@@ -257,7 +304,7 @@ h2{
 <main>
   <section class="hero" id="reel">
     <div class="hero-bg" aria-hidden="true">
-      <video id="heroVideo" src="videos/venom-01.mp4" poster="videos/venom-01.jpg" muted loop playsinline autoplay preload="auto"></video>
+      <video id="heroVideo" controlslist="nodownload noremoteplayback" disablepictureinpicture src="videos/venom-01.mp4" poster="videos/venom-01.jpg" muted loop playsinline autoplay preload="auto"></video>
     </div>
     <h1 id="heroName"></h1>
     <div class="hero-row">
@@ -275,12 +322,30 @@ h2{
     <p class="eyebrow" id="workCount"></p>
     <h2>Personal 3D work</h2>
     <div class="grid work" id="workGrid"></div>
+    <h3 class="subhead">3D characters</h3>
+    <p class="partlabel">01 · Ancient Dragon <span id="char3dCount"></span></p>
+    <div class="grid work chars" id="char3dGrid"></div>
+    <p class="partlabel">02 · Kuro Okami <span id="char3d2Count"></span></p>
+    <div class="grid work chars" id="char3d2Grid"></div>
+    <p class="partlabel">03 · Warlord <span id="char3d3Count"></span></p>
+    <div class="grid work chars" id="char3d3Grid"></div>
+    <h3 class="subhead">Others <span id="othersCount"></span></h3>
+    <div class="grid work chars two" id="othersGrid"></div>
   </section>
 
   <section id="work2d">
     <p class="eyebrow" id="work2dCount"></p>
     <h2>Personal 2D work</h2>
     <div class="grid work" id="work2dGrid"></div>
+  </section>
+
+  <section id="team">
+    <p class="eyebrow">Animation made together with a team</p>
+    <h2>Team projects</h2>
+    <h3 class="subhead">3D <span id="team3dCount"></span></h3>
+    <div class="grid work" id="team3dGrid"></div>
+    <h3 class="subhead">2D <span id="team2dCount"></span></h3>
+    <div class="grid work" id="team2dGrid"></div>
   </section>
 
   <section id="about">
@@ -319,21 +384,25 @@ h2{
      file:    "videos/my-clip.mp4"   (a file in this repository, under 100 MB)
      youtube: "dQw4w9WgXcQ"          (the ID at the end of a YouTube link)
    Leave both empty to show a placeholder.
+   For a YouTube clip you can play only part:  start: 375, end: 416  (seconds)
+     clean: true  replaces the YouTube bar with one that only covers start..end
+   drive: "FILE_ID"  plays a Google Drive file shared as "anyone with the link"
+   Optional on any clip:  link: "https://youtu.be/..."  adds a "Watch in HD" link under it.
    ===================================================================== */
 const SITE = {
   name: "RKZ Presents",
   realName: "Photiset Chularungrueang",
-  line: "A 3D animator bringing characters to life, one keyframe at a time",
+  line: "A 3D / 2D animator and editor bringing characters to life, one keyframe at a time",
   reel: { title: "Showreel 2026", file: "videos/showreel.mp4", poster: "videos/showreel.jpg", youtube: "", autoplay: false },
   about: [
-    "[Example text] I'm Photiset Chularungrueang, working as RKZ Presents, a 3D animator based in Thailand. I animate characters and creatures for games and short films, with a focus on weight, timing and readable poses.",
+    "[Example text] I'm Photiset Chularungrueang, working as RKZ Presents, a 3D / 2D animator and editor based in Thailand. I animate characters and creatures for games and short films, with a focus on weight, timing and readable poses.",
     "[Example text] I work mainly in Blender, from blocking through spline and polish, and I can deliver game-ready loops or rendered shots."
   ],
   facts: [
     ["Name", "Photiset Chularungrueang"],
-    ["Role", "3D Animator"],
+    ["Role", "3D / 2D Animator, Editor & Concept Artist"],
     ["Based in", "Thailand"],
-    ["Main tool", "Blender"],
+    ["Main tools", "Blender, DaVinci Resolve, Callipeg"],
     ["Status", "Open for work"]
   ],
   email: "phothisejula@gmail.com",
@@ -344,23 +413,87 @@ const SITE = {
 };
 
 const WORKS = [
-  { title: "Frozen Blacksteel Warlord", tag: "Boss cutscene", year: "2026", file: "videos/frozen-blacksteel.mp4", poster: "videos/frozen-blacksteel.jpg", youtube: "" },
-  { title: "BC Big Scene", tag: "Animation", year: "2026", file: "videos/bc-big-scene.mp4", poster: "videos/bc-big-scene.jpg", youtube: "" },
-  { title: "3D1 Final", tag: "Cinematic", year: "2026", file: "videos/3d1-final.mp4", poster: "videos/3d1-final.jpg", youtube: "" },
-  { title: "Rika Cutscene", tag: "Roblox cutscene", year: "2026", file: "videos/rika-cutscene.mp4", poster: "videos/rika-cutscene.jpg", youtube: "" },
-  { title: "Venom", tag: "Fan animation", year: "2026", file: "videos/venom-01.mp4", poster: "videos/venom-01.jpg", youtube: "" },
-  { title: "Jinx: Facial acting", tag: "Fan animation", year: "2026", file: "videos/jinx-02.mp4", poster: "videos/jinx-02.jpg", youtube: "" },
-  { title: "Jinx: Top-down shot", tag: "Fan animation", year: "2026", file: "videos/jinx-03.mp4", poster: "videos/jinx-03.jpg", youtube: "" }
+  { title: "Frozen Blacksteel Warlord", tag: "Boss cutscene", year: "2026", file: "videos/frozen-blacksteel.mp4", poster: "videos/frozen-blacksteel.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1EJGtosaQj/" }] },
+  { title: "3D1 Final", tag: "Cinematic", year: "2026", file: "videos/3d1-final.mp4", poster: "videos/3d1-final.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1K6UWHcnDh/" }] },
+  { title: "Rika Cutscene", tag: "Roblox cutscene", year: "2026", file: "videos/rika-cutscene.mp4", poster: "videos/rika-cutscene.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1HmYMzbTRY/" }] },
+  { title: "Venom", tag: "Fan animation", year: "2026", file: "videos/venom-01.mp4", poster: "videos/venom-01.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1cAbHjH5Zc/" }, { label: "Instagram", url: "https://www.instagram.com/reel/DYKPvDDhnuu/" }] },
+  { title: "Jinx: Facial acting", tag: "Fan animation", year: "2026", file: "videos/jinx-02.mp4", poster: "videos/jinx-02.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/p/1GrGJ8uyBG/" }, { label: "Instagram", url: "https://www.instagram.com/p/DW6fXA3EQJK/" }] },
+  { title: "Jinx: Top-down shot", tag: "Fan animation", year: "2026", file: "videos/jinx-03.mp4", poster: "videos/jinx-03.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/p/1GrGJ8uyBG/" }, { label: "Instagram", url: "https://www.instagram.com/p/DW6fXA3EQJK/" }] },
+  { title: "3D highlight", tag: "Team project", year: "2026", file: "", poster: "", youtube: "UMZGDAUK2Cs", start: 3069, end: 3374, link: "" }
+];
+
+/* 3D characters (shown under Personal 3D work), one list per character:
+   01 = CHARS_3D (Ancient Dragon), 02 = CHARS_3D_2 (Kuro Okami), 03 = CHARS_3D_3 (Warlord). Same format as above.
+   ratio: "4 / 3" keeps a 4:3 clip uncropped. Empty = "coming soon" note. */
+const CHARS_3D = [
+  { title: "Ancient Dragon: Idle", tag: "Character animation", year: "2026", file: "videos/ad-idle.mp4", poster: "videos/ad-idle.jpg", youtube: "", link: "", ratio: "4 / 3" },
+  { title: "Ancient Dragon: Normal attack", tag: "Character animation", year: "2026", file: "videos/ad-normal-attack.mp4", poster: "videos/ad-normal-attack.jpg", youtube: "", link: "", ratio: "4 / 3" },
+  { title: "Ancient Dragon: Skill 1", tag: "Character animation", year: "2026", file: "videos/ad-skill-1.mp4", poster: "videos/ad-skill-1.jpg", youtube: "", link: "", ratio: "4 / 3" },
+  { title: "Ancient Dragon: Skill 2", tag: "Character animation", year: "2026", file: "videos/ad-skill-2.mp4", poster: "videos/ad-skill-2.jpg", youtube: "", link: "", ratio: "4 / 3" },
+  { title: "Ancient Dragon: Dead", tag: "Character animation", year: "2026", file: "videos/ad-dead.mp4", poster: "videos/ad-dead.jpg", youtube: "", link: "", ratio: "4 / 3" }
+];
+const CHARS_3D_2 = [
+  { title: "Kuro Okami: Idle", tag: "Character animation", year: "2026", file: "videos/ok-idle.mp4", poster: "videos/ok-idle.jpg", youtube: "", link: "" },
+  { title: "Kuro Okami: Run cycle", tag: "Character animation", year: "2026", file: "videos/ok-run-cycle.mp4", poster: "videos/ok-run-cycle.jpg", youtube: "", link: "" },
+  { title: "Kuro Okami: Attack 1", tag: "Character animation", year: "2026", file: "videos/ok-attack.mp4", poster: "videos/ok-attack.jpg", youtube: "", link: "" },
+  { title: "Kuro Okami: Attack 2", tag: "Character animation", year: "2026", file: "videos/ok-kuro-attack.mp4", poster: "videos/ok-kuro-attack.jpg", youtube: "", link: "" },
+  { title: "Kuro Okami: Dead", tag: "Character animation", year: "2026", file: "videos/ok-dead.mp4", poster: "videos/ok-dead.jpg", youtube: "", link: "" }
+];
+
+/* 03 = Warlord. Each clip is the Final version followed by the Black version of the same animation. */
+const CHARS_3D_3 = [
+  { title: "Warlord: Idle", tag: "Character animation", year: "2026", file: "videos/wl-idle.mp4", poster: "videos/wl-idle.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Normal attack", tag: "Character animation", year: "2026", file: "videos/wl-attack.mp4", poster: "videos/wl-attack.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Skill 1", tag: "Character animation", year: "2026", file: "videos/wl-skill-1.mp4", poster: "videos/wl-skill-1.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Skill 2", tag: "Character animation", year: "2026", file: "videos/wl-skill-2.mp4", poster: "videos/wl-skill-2.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Skill 3", tag: "Character animation", year: "2026", file: "videos/wl-skill-3.mp4", poster: "videos/wl-skill-3.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Dead", tag: "Character animation", year: "2026", file: "videos/wl-dead.mp4", poster: "videos/wl-dead.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
+];
+
+/* Others: animation tests and rigs that don't belong to a character above. Same format as above. */
+const OTHERS = [
+  { title: "Arrow", tag: "Animation", year: "2026", file: "videos/ot-arrow.mp4", poster: "videos/ot-arrow.jpg", youtube: "", link: "" },
+  { title: "Gun animation", tag: "Animation", year: "2026", file: "videos/ot-gun.mp4", poster: "videos/ot-gun.jpg", youtube: "", link: "" },
+  { title: "Fight animation", tag: "Animation", year: "2026", file: "videos/ot-fight.mp4", poster: "videos/ot-fight.jpg", youtube: "", link: "" },
+  { title: "Fall animation", tag: "Animation", year: "2026", file: "videos/ot-fall.mp4", poster: "videos/ot-fall.jpg", youtube: "", link: "" }
+];
+
+/* Team projects: animation made together with a team. Same format as above.
+   Put what you did in "tag", e.g. tag: "Team project".
+   To show the whole piece first and then your part, add  part: { ... }  like this:
+   { title: "Name", tag: "Team project", year: "2026", youtube: "FULL_VIDEO_ID",
+     part: { youtube: "FULL_VIDEO_ID", start: 3069, end: 3374 } }
+   (start / end in seconds; part can also use file: "videos/x.mp4") */
+const TEAM_3D = [
+];
+const TEAM_2D = [
+  { title: "2D highlight", tag: "Team project", year: "2026", file: "", poster: "", youtube: "9Ug5tA8tNXg", link: "",
+    part: { youtube: "9Ug5tA8tNXg", start: 375, end: 416 } },
+  { title: "A Link Beyond", tag: "Team project", year: "2026", file: "videos/a-link-beyond.mp4", poster: "videos/a-link-beyond.jpg", youtube: "", link: "", autoplay: false,
+    parts: [
+      { file: "videos/alb-c004.mp4", poster: "videos/alb-c004.jpg" },
+      { file: "videos/alb-c005.mp4", poster: "videos/alb-c005.jpg" },
+      { file: "videos/alb-c009.mp4", poster: "videos/alb-c009.jpg" },
+      { file: "videos/alb-c011.mp4", poster: "videos/alb-c011.jpg" },
+      { file: "videos/alb-c043.mp4", poster: "videos/alb-c043.jpg" },
+      { file: "videos/alb-c053.mp4", poster: "videos/alb-c053.jpg" },
+      { file: "videos/alb-c054.mp4", poster: "videos/alb-c054.jpg" },
+      { file: "videos/alb-c070.mp4", poster: "videos/alb-c070.jpg" },
+      { file: "videos/alb-c119.mp4", poster: "videos/alb-c119.jpg" },
+      { file: "videos/alb-c121.mp4", poster: "videos/alb-c121.jpg" },
+      { file: "videos/alb-c122.mp4", poster: "videos/alb-c122.jpg" },
+      { file: "videos/alb-c124.mp4", poster: "videos/alb-c124.jpg" }
+    ] }
 ];
 
 /* 2D work: add items here the same way as above. Empty = "coming soon" note. */
 const WORKS_2D = [
-  { title: "Garou vs Darkshine: Part 2", tag: "Fan animation", year: "2026", file: "videos/opm-2d-02.mp4", poster: "videos/opm-2d-02.jpg", youtube: "", autoplay: false },
-  { title: "Garou vs Darkshine: Part 3", tag: "Fan animation", year: "2026", file: "videos/opm-2d-01.mp4", poster: "videos/opm-2d-01.jpg", youtube: "", autoplay: false },
-  { title: "Deep Sea King", tag: "Fan animation", year: "2026", file: "videos/opm-2d-03.mp4", poster: "videos/opm-2d-03.jpg", youtube: "", autoplay: false },
-  { title: "Garou vs Darkshine: Part 1", tag: "Fan animation", year: "2026", file: "videos/opm-2d-00.mp4", poster: "videos/opm-2d-00.jpg", youtube: "", autoplay: false },
-  { title: "BVS Final Product: Part 1", tag: "Fan animation", year: "2026", file: "videos/bvs-2d.mp4", poster: "videos/bvs-2d.jpg", youtube: "", autoplay: false },
-  { title: "BVS Final Product: Part 2", tag: "Fan animation", year: "2026", file: "videos/bvs-2d-2.mp4", poster: "videos/bvs-2d-2.jpg", youtube: "", autoplay: false }
+  { title: "Garou vs Darkshine: Part 3", tag: "Fan animation", year: "2026", file: "", poster: "", youtube: "84Iclm-0i6k", link: "" },
+  { title: "Garou vs Darkshine: Part 2", tag: "Fan animation", year: "2026", file: "", poster: "", youtube: "rhyFFVmeKzg", link: "" },
+  { title: "Deep Sea King", tag: "Fan animation", year: "2026", file: "", poster: "", youtube: "af4RiMHwkog", link: "" },
+  { title: "Garou vs Darkshine: Part 1", tag: "Fan animation", year: "2026", file: "", poster: "", youtube: "r6IC8P8oejs", link: "" },
+  { title: "New 2D work", tag: "Fan animation", year: "2026", file: "", poster: "", youtube: "nmWGm3oYmaE", link: "" },
+  { title: "BVS Final Product: Part 1", tag: "Fan animation", year: "2026", file: "videos/bvs-2d.mp4", poster: "videos/bvs-2d.jpg", youtube: "", link: "", autoplay: false },
 ];
 
 const SERVICES = [
@@ -379,23 +512,157 @@ const el = (tag, cls, text) => {
   return n;
 };
 
+/* YouTube clip limited to one part: our own bar runs only from start to end */
+let ytApiReady;
+function ytApi() {
+  if (ytApiReady) return ytApiReady;
+  ytApiReady = new Promise(res => {
+    if (window.YT && window.YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const sc = document.createElement("script");
+    sc.src = "https://www.youtube.com/iframe_api";
+    document.head.append(sc);
+  });
+  return ytApiReady;
+}
+const mmss = t => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+function segPlayer(box, item) {
+  const len = item.end - item.start;
+  const holder = el("div");
+  const bar = el("div", "segbar");
+  const btn = el("button", "segplay", "▶");
+  btn.type = "button"; btn.setAttribute("aria-label", "Play / pause");
+  const rng = el("input");
+  rng.type = "range"; rng.min = 0; rng.max = len; rng.step = 0.1; rng.value = 0;
+  rng.setAttribute("aria-label", "Position in this clip");
+  const tm = el("span", "segtime", "0:00 / " + mmss(len));
+  const mute = el("button", "segplay segmute", "🔊");
+  mute.type = "button"; mute.setAttribute("aria-label", "Mute / unmute");
+  const vol = el("input", "segvol");
+  vol.type = "range"; vol.min = 0; vol.max = 100; vol.step = 1; vol.value = 100;
+  vol.setAttribute("aria-label", "Volume");
+  bar.append(btn, rng, tm, mute, vol);
+  box.append(holder, bar);
+  let player = null, timer = null, ready = false;
+
+  /* if the player cannot load (blocked, offline), offer a plain link instead */
+  const giveUp = setTimeout(() => {
+    if (ready) return;
+    bar.remove(); holder.remove();
+    box.querySelectorAll("iframe").forEach(f => f.remove());
+    const a = el("a", "segfail", "Watch this part on YouTube ↗");
+    a.href = "https://youtu.be/" + encodeURIComponent(item.youtube) + "?t=" + item.start;
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    box.append(a);
+  }, 8000);
+
+  const paint = t => {
+    const x = Math.min(len, Math.max(0, t - item.start));
+    rng.value = x; tm.textContent = mmss(x) + " / " + mmss(len);
+  };
+  const tick = () => {
+    if (!ready) return;
+    const t = player.getCurrentTime();
+    if (t >= item.end - 0.15) { player.pauseVideo(); player.seekTo(item.start, true); paint(item.start); return; }
+    paint(t);
+  };
+  const paintVol = () => {
+    const m = player.isMuted() || player.getVolume() === 0;
+    mute.textContent = m ? "🔇" : (player.getVolume() < 50 ? "🔉" : "🔊");
+  };
+  ytApi().then(() => {
+    const pv = { controls: 0, disablekb: 1, modestbranding: 1, rel: 0, iv_load_policy: 3,
+                 playsinline: 1, fs: 0, start: item.start, end: item.end };
+    if (/^https?:/.test(location.origin)) pv.origin = location.origin;
+    player = new YT.Player(holder, {
+      videoId: item.youtube, host: "https://www.youtube-nocookie.com",
+      width: "100%", height: "100%", playerVars: pv,
+      events: {
+        onReady: () => { ready = true; clearTimeout(giveUp); player.setVolume(100); paintVol(); },
+        onError: () => { ready = false; },
+        onStateChange: e => {
+          const playing = e.data === 1;
+          btn.textContent = playing ? "❚❚" : "▶";
+          clearInterval(timer);
+          if (playing) timer = setInterval(tick, 200);
+        }
+      }
+    });
+  });
+  btn.addEventListener("click", () => {
+    if (!ready) return;
+    if (player.getPlayerState() === 1) { player.pauseVideo(); return; }
+    const t = player.getCurrentTime();
+    if (t < item.start || t >= item.end - 0.2) player.seekTo(item.start, true);
+    player.playVideo();
+  });
+  rng.addEventListener("input", () => {
+    if (!ready) return;
+    const t = item.start + parseFloat(rng.value);
+    player.seekTo(t, true); paint(t);
+  });
+  mute.addEventListener("click", () => {
+    if (!ready) return;
+    if (player.isMuted() || player.getVolume() === 0) {
+      player.unMute(); if (player.getVolume() === 0) player.setVolume(60);
+    } else player.mute();
+    vol.value = player.isMuted() ? 0 : player.getVolume(); paintVol();
+  });
+  vol.addEventListener("input", () => {
+    if (!ready) return;
+    const v = parseInt(vol.value, 10);
+    if (v > 0) player.unMute();
+    player.setVolume(v); paintVol();
+  });
+}
+
+/* clips with loop:false play once from the start each time they scroll into view */
+const onceObs = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { try { v.currentTime = 0; } catch (x) {} const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    else v.pause();
+  });
+}, { threshold: 0.5 }) : null;
+function playOnceInView(v) {
+  if (onceObs) onceObs.observe(v); else v.autoplay = true;
+}
+
 function slot(item, hint) {
   const box = el("div", "slot");
+  if (item.ratio) box.style.aspectRatio = item.ratio;
   if (item.file) {
     const v = el("video");
     v.src = item.file;
     if (item.autoplay === false) { v.preload = "none"; }
+    else if (item.loop === false) { v.muted = true; playOnceInView(v); }
     else { v.muted = true; v.loop = true; v.autoplay = true; }
     v.playsInline = true; v.controls = true;
+    v.setAttribute("controlsList", "nodownload noremoteplayback");
+    v.disablePictureInPicture = true;
     if (!v.preload || v.preload === "auto") v.preload = "metadata";
     if (item.poster) v.poster = item.poster;
     v.setAttribute("aria-label", item.title);
     box.append(v);
-  } else if (item.youtube) {
+  } else if (item.drive) {
+    /* Google Drive file (shared as "anyone with the link") */
     const f = el("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.youtube);
+    f.src = "https://drive.google.com/file/d/" + encodeURIComponent(item.drive) + "/preview";
     f.title = item.title; f.loading = "lazy"; f.allowFullscreen = true;
-    f.allow = "accelerometer; encrypted-media; picture-in-picture";
+    f.allow = "autoplay; fullscreen";
+    box.append(f);
+  } else if (item.youtube && item.clean && item.end > item.start) {
+    segPlayer(box, item);
+  } else if (item.youtube) {
+    /* the real YouTube player, right on the page */
+    const f = el("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.youtube) + "?rel=0"
+      + (item.start ? "&start=" + item.start : "") + (item.end ? "&end=" + item.end : "")
+      + (item.clean ? "&controls=0&disablekb=1&modestbranding=1&iv_load_policy=3&playsinline=1" : "");
+    f.title = item.title; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; encrypted-media; picture-in-picture; fullscreen";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
     box.append(f);
   } else {
     box.classList.add("empty");
@@ -407,10 +674,12 @@ function slot(item, hint) {
   return box;
 }
 
-document.title = SITE.name + " — 3D Animator";
+document.title = SITE.name + " — 3D / 2D Animator & Editor";
 $("heroName").textContent = SITE.name;
 $("heroLine").textContent = SITE.line;
 $("reelSlot").append(slot(SITE.reel, "Your showreel goes here"));
+/* no "Save video as" on the page's own clips */
+document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("video")) e.preventDefault(); });
 
 /* hero background video: pause button, and respect "reduce motion" */
 (function(){
@@ -438,14 +707,52 @@ function fillWorks(list, gridId, countId, label) {
     const fig = el("figure");
     const cap = el("figcaption");
     cap.append(el("strong", "", w.title), el("span", "", w.tag + " · " + w.year));
+    if (w.link && /^https?:\/\//.test(w.link)) {
+      const a = el("a", "yt", (w.linkLabel || "Watch in HD") + " ↗");
+      a.href = w.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+      cap.append(a);
+    }
+    if (Array.isArray(w.links)) {
+      const wrap = el("div", "caplinks");
+      w.links.forEach((l) => {
+        if (l && /^https?:\/\//.test(l.url)) {
+          const x = el("a", "yt", l.label + " ↗");
+          x.href = l.url; x.target = "_blank"; x.rel = "noopener noreferrer";
+          wrap.append(x);
+        }
+      });
+      if (wrap.children.length) cap.append(wrap);
+    }
     fig.append(slot(w, "Clip " + String(i + 1).padStart(2, "0") + " goes here"), cap);
+    if (w.part) {
+      /* team project: whole piece first, then the part I animated */
+      const lab = el("p", "partlabel", "My part" + (w.part.start ? " · " + mmss(w.part.start) + " – " + mmss(w.part.end) : ""));
+      fig.append(lab, slot(Object.assign({ title: w.title + " — my part" }, w.part), "My part goes here"));
+      fig.classList.add("wide");
+    }
+    if (Array.isArray(w.parts) && w.parts.length) {
+      /* team project: whole piece first, then a set of short clips I animated */
+      fig.append(el("p", "partlabel", "My part · " + w.parts.length + " clips"));
+      const pg = el("div", "partgrid");
+      w.parts.forEach((pc, k) => pg.append(slot({ title: w.title + " — my part " + (k + 1), file: pc.file, poster: pc.poster }, "")));
+      fig.append(pg);
+      fig.classList.add("wide");
+    }
     grid.append(fig);
   });
   /* rows are two across after the first full-width item; an odd one out runs full width */
   if (list.length > 1 && (list.length - 1) % 2 === 1) grid.lastElementChild.classList.add("wide");
 }
+/* 3D characters play once instead of looping (delete this line to loop them again) */
+[CHARS_3D, CHARS_3D_2, CHARS_3D_3].forEach((l) => l.forEach((w) => { w.loop = false; }));
 fillWorks(WORKS, "workGrid", "workCount", "3D archive");
+fillWorks(CHARS_3D, "char3dGrid", "char3dCount", "clips");
+fillWorks(CHARS_3D_2, "char3d2Grid", "char3d2Count", "clips");
+fillWorks(CHARS_3D_3, "char3d3Grid", "char3d3Count", "clips");
+fillWorks(OTHERS, "othersGrid", "othersCount", "clips");
 fillWorks(WORKS_2D, "work2dGrid", "work2dCount", "2D archive");
+fillWorks(TEAM_3D, "team3dGrid", "team3dCount", "3D team");
+fillWorks(TEAM_2D, "team2dGrid", "team2dCount", "2D team");
 
 SITE.about.forEach(t => $("aboutText").append(el("p", "", t)));
 SITE.facts.forEach(([k, v]) => {
