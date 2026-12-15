@@ -207,6 +207,7 @@ h2{
 .grid.chars figure:first-child figcaption strong{font-size:1.05rem}
 @media (min-width:1100px){.grid.chars{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){.grid.chars.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid.chars + .grid.chars{margin-top:clamp(16px,2.4vw,32px)}
 .partlabel span{margin-left:12px;color:var(--dim);letter-spacing:.1em}
 .soon{
   grid-column:1/-1;margin:0;padding:28px 24px;
@@ -327,8 +328,11 @@ h2{
     <div class="grid work chars" id="char3dGrid"></div>
     <p class="partlabel">02 · Kuro Okami <span id="char3d2Count"></span></p>
     <div class="grid work chars" id="char3d2Grid"></div>
-    <p class="partlabel">03 · Warlord <span id="char3d3Count"></span></p>
+    <p class="partlabel">03 · Warlord cutscene <span id="char3d3cCount"></span></p>
+    <div class="grid work chars two" id="char3d3cGrid"></div>
     <div class="grid work chars" id="char3d3Grid"></div>
+    <p class="partlabel">04 · Yuta <span id="char3d4Count"></span></p>
+    <div class="grid work chars" id="char3d4Grid"></div>
     <h3 class="subhead">Others <span id="othersCount"></span></h3>
     <div class="grid work chars two" id="othersGrid"></div>
   </section>
@@ -425,6 +429,7 @@ const WORKS = [
    01 = CHARS_3D (Ancient Dragon), 02 = CHARS_3D_2 (Kuro Okami), 03 = CHARS_3D_3 (Warlord). Same format as above.
    ratio: "4 / 3" keeps a 4:3 clip uncropped. Empty = "coming soon" note. */
 const CHARS_3D = [
+  { title: "Ancient Dragon: Reel", tag: "Reel", year: "2026", file: "videos/ad-reel.mp4", poster: "videos/ad-reel.jpg", youtube: "", link: "", ratio: "4 / 3" },
   { title: "Ancient Dragon: Idle", tag: "Character animation", year: "2026", file: "videos/ad-idle.mp4", poster: "videos/ad-idle.jpg", youtube: "", link: "", ratio: "4 / 3" },
   { title: "Ancient Dragon: Normal attack", tag: "Character animation", year: "2026", file: "videos/ad-normal-attack.mp4", poster: "videos/ad-normal-attack.jpg", youtube: "", link: "", ratio: "4 / 3" },
   { title: "Ancient Dragon: Skill 1", tag: "Character animation", year: "2026", file: "videos/ad-skill-1.mp4", poster: "videos/ad-skill-1.jpg", youtube: "", link: "", ratio: "4 / 3" },
@@ -447,6 +452,26 @@ const CHARS_3D_3 = [
   { title: "Warlord: Skill 2", tag: "Character animation", year: "2026", file: "videos/wl-skill-2.mp4", poster: "videos/wl-skill-2.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
   { title: "Warlord: Skill 3", tag: "Character animation", year: "2026", file: "videos/wl-skill-3.mp4", poster: "videos/wl-skill-3.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
   { title: "Warlord: Dead", tag: "Character animation", year: "2026", file: "videos/wl-dead.mp4", poster: "videos/wl-dead.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
+];
+
+/* Warlord cutscenes (full-length pieces of the same character). */
+const CHARS_3D_4 = [
+  { title: "Yuta: Idle 1", tag: "Character animation", year: "2026", file: "videos/yu-idle-1.mp4", poster: "videos/yu-idle-1.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Idle 2 (long loop)", tag: "Character animation", year: "2026", file: "videos/yu-idle-2.mp4", poster: "videos/yu-idle-2.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: M1 x4", tag: "Character animation", year: "2026", file: "videos/yu-m1.mp4", poster: "videos/yu-m1.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 1", tag: "Character animation", year: "2026", file: "videos/yu-skill-1.mp4", poster: "videos/yu-skill-1.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 4", tag: "Character animation", year: "2026", file: "videos/yu-skill-4.mp4", poster: "videos/yu-skill-4.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 5", tag: "Character animation", year: "2026", file: "videos/yu-skill-5.mp4", poster: "videos/yu-skill-5.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 6", tag: "Character animation", year: "2026", file: "videos/yu-skill-6.mp4", poster: "videos/yu-skill-6.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 7", tag: "Character animation", year: "2026", file: "videos/yu-skill-7.mp4", poster: "videos/yu-skill-7.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 8", tag: "Character animation", year: "2026", file: "videos/yu-skill-8.mp4", poster: "videos/yu-skill-8.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Skill 9", tag: "Character animation", year: "2026", file: "videos/yu-skill-9.mp4", poster: "videos/yu-skill-9.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Counter Skill 2", tag: "Character animation", year: "2026", file: "videos/yu-counter.mp4", poster: "videos/yu-counter.jpg", youtube: "", link: "", ratio: "16 / 9" },
+  { title: "Yuta: Super Atomic", tag: "Character animation", year: "2026", file: "videos/yu-super-atomic.mp4", poster: "videos/yu-super-atomic.jpg", youtube: "", link: "", ratio: "16 / 9" }
+];
+const CUTSCENES_WL = [
+  { title: "Warlord: Cutscene", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene.mp4", poster: "videos/wl-cutscene.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Cutscene (all render)", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene-render.mp4", poster: "videos/wl-cutscene-render.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
 ];
 
 /* Others: animation tests and rigs that don't belong to a character above. Same format as above. */
@@ -635,7 +660,7 @@ function slot(item, hint) {
     const v = el("video");
     v.src = item.file;
     if (item.autoplay === false) { v.preload = "none"; }
-    else if (item.loop === false) { v.muted = true; playOnceInView(v); }
+    else if (item.loop === false) { v.muted = true; v.preload = "none"; playOnceInView(v); }
     else { v.muted = true; v.loop = true; v.autoplay = true; }
     v.playsInline = true; v.controls = true;
     v.setAttribute("controlsList", "nodownload noremoteplayback");
@@ -696,11 +721,11 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.targ
 function fillWorks(list, gridId, countId, label) {
   const grid = $(gridId);
   if (!list.length) {
-    $(countId).textContent = "00 / " + label;
+    if ($(countId)) $(countId).textContent = "00 / " + label;
     grid.append(el("p", "soon", "New work coming soon."));
     return;
   }
-  $(countId).textContent =
+  if ($(countId)) $(countId).textContent =
     "01–" + String(list.length).padStart(2, "0") + " / " + label;
   list.forEach((w, i) => {
     const fig = el("figure");
@@ -743,11 +768,13 @@ function fillWorks(list, gridId, countId, label) {
   if (list.length > 1 && (list.length - 1) % 2 === 1) grid.lastElementChild.classList.add("wide");
 }
 /* 3D characters play once instead of looping (delete this line to loop them again) */
-[CHARS_3D, CHARS_3D_2, CHARS_3D_3].forEach((l) => l.forEach((w) => { w.loop = false; }));
+[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4].forEach((l) => l.forEach((w) => { w.loop = false; }));
 fillWorks(WORKS, "workGrid", "workCount", "3D archive");
 fillWorks(CHARS_3D, "char3dGrid", "char3dCount", "clips");
 fillWorks(CHARS_3D_2, "char3d2Grid", "char3d2Count", "clips");
 fillWorks(CHARS_3D_3, "char3d3Grid", "char3d3Count", "clips");
+fillWorks(CUTSCENES_WL, "char3d3cGrid", "char3d3cCount", "cutscenes");
+fillWorks(CHARS_3D_4, "char3d4Grid", "char3d4Count", "clips");
 fillWorks(OTHERS, "othersGrid", "othersCount", "clips");
 fillWorks(WORKS_2D, "work2dGrid", "work2dCount", "2D archive");
 fillWorks(TEAM_3D, "team3dGrid", "team3dCount", "3D team");
