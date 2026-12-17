@@ -333,6 +333,8 @@ h2{
     <div class="grid work chars" id="char3d3Grid"></div>
     <p class="partlabel">04 · Yuta <span id="char3d4Count"></span></p>
     <div class="grid work chars" id="char3d4Grid"></div>
+    <p class="partlabel">05 · Rika <span id="char3d5Count"></span></p>
+    <div class="grid work chars" id="char3d5Grid"></div>
     <h3 class="subhead">Others <span id="othersCount"></span></h3>
     <div class="grid work chars two" id="othersGrid"></div>
   </section>
@@ -468,6 +470,29 @@ const CHARS_3D_4 = [
   { title: "Yuta: Skill 9", tag: "Character animation", year: "2026", file: "videos/yu-skill-9.mp4", poster: "videos/yu-skill-9.jpg", youtube: "", link: "", ratio: "16 / 9" },
   { title: "Yuta: Counter Skill 2", tag: "Character animation", year: "2026", file: "videos/yu-counter.mp4", poster: "videos/yu-counter.jpg", youtube: "", link: "", ratio: "16 / 9" },
   { title: "Yuta: Super Atomic", tag: "Character animation", year: "2026", file: "videos/yu-super-atomic.mp4", poster: "videos/yu-super-atomic.jpg", youtube: "", link: "", ratio: "16 / 9" }
+];
+/* 05 = Rika (Roblox stand character). Each clip shows every camera take of the move back to back. */
+const CHARS_3D_5 = [
+  { title: "Rika: Appearance", tag: "Character animation", year: "2026", file: "videos/rk-appearance.mp4", poster: "videos/rk-appearance.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Begin", tag: "Character animation", year: "2026", file: "videos/rk-begin.mp4", poster: "videos/rk-begin.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Idle", tag: "Character animation", year: "2026", file: "videos/rk-idle.mp4", poster: "videos/rk-idle.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Float forward", tag: "Character animation", year: "2026", file: "videos/rk-forward.mp4", poster: "videos/rk-forward.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Float backward", tag: "Character animation", year: "2026", file: "videos/rk-backward.mp4", poster: "videos/rk-backward.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: M1", tag: "Character animation", year: "2026", file: "videos/rk-m1.mp4", poster: "videos/rk-m1.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: M2", tag: "Character animation", year: "2026", file: "videos/rk-m2.mp4", poster: "videos/rk-m2.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: M3", tag: "Character animation", year: "2026", file: "videos/rk-m3.mp4", poster: "videos/rk-m3.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: M4", tag: "Character animation", year: "2026", file: "videos/rk-m4.mp4", poster: "videos/rk-m4.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Barrage", tag: "Character animation", year: "2026", file: "videos/rk-barrage.mp4", poster: "videos/rk-barrage.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Punch", tag: "Character animation", year: "2026", file: "videos/rk-punch.mp4", poster: "videos/rk-punch.jpg", youtube: "", link: "", ratio: "1920 / 800" },
+  { title: "Rika: Beam V1", tag: "Character animation", year: "2026", file: "videos/rk-beam-v1.mp4", poster: "videos/rk-beam-v1.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Beam V2", tag: "Character animation", year: "2026", file: "videos/rk-beam-v2.mp4", poster: "videos/rk-beam-v2.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Block", tag: "Character animation", year: "2026", file: "videos/rk-block.mp4", poster: "videos/rk-block.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Rika: Throw R15", tag: "Character animation", year: "2026", file: "videos/rk-throw.mp4", poster: "videos/rk-throw.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Big Rika: Forward", tag: "Character animation", year: "2026", file: "videos/rk-big-forward.mp4", poster: "videos/rk-big-forward.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Big Rika: Backward", tag: "Character animation", year: "2026", file: "videos/rk-big-backward.mp4", poster: "videos/rk-big-backward.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Big Rika: Left", tag: "Character animation", year: "2026", file: "videos/rk-big-left.mp4", poster: "videos/rk-big-left.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Big Rika: Right", tag: "Character animation", year: "2026", file: "videos/rk-big-right.mp4", poster: "videos/rk-big-right.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Big Rika: Get down", tag: "Character animation", year: "2026", file: "videos/rk-big-get-down.mp4", poster: "videos/rk-big-get-down.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
 ];
 const CUTSCENES_WL = [
   { title: "Warlord: Cutscene", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene.mp4", poster: "videos/wl-cutscene.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
@@ -768,13 +793,14 @@ function fillWorks(list, gridId, countId, label) {
   if (list.length > 1 && (list.length - 1) % 2 === 1) grid.lastElementChild.classList.add("wide");
 }
 /* 3D characters play once instead of looping (delete this line to loop them again) */
-[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4].forEach((l) => l.forEach((w) => { w.loop = false; }));
+[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4, CHARS_3D_5].forEach((l) => l.forEach((w) => { w.loop = false; }));
 fillWorks(WORKS, "workGrid", "workCount", "3D archive");
 fillWorks(CHARS_3D, "char3dGrid", "char3dCount", "clips");
 fillWorks(CHARS_3D_2, "char3d2Grid", "char3d2Count", "clips");
 fillWorks(CHARS_3D_3, "char3d3Grid", "char3d3Count", "clips");
 fillWorks(CUTSCENES_WL, "char3d3cGrid", "char3d3cCount", "cutscenes");
 fillWorks(CHARS_3D_4, "char3d4Grid", "char3d4Count", "clips");
+fillWorks(CHARS_3D_5, "char3d5Grid", "char3d5Count", "clips");
 fillWorks(OTHERS, "othersGrid", "othersCount", "clips");
 fillWorks(WORKS_2D, "work2dGrid", "work2dCount", "2D archive");
 fillWorks(TEAM_3D, "team3dGrid", "team3dCount", "3D team");
