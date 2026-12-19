@@ -209,6 +209,45 @@ h2{
 @media (min-width:1100px){.grid.chars.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .grid.chars + .grid.chars{margin-top:clamp(16px,2.4vw,32px)}
 .partlabel span{margin-left:12px;color:var(--dim);letter-spacing:.1em}
+/* orange group headings: click to open the list of clip links */
+.partlabel.grouphead{
+  display:flex;align-items:baseline;cursor:pointer;user-select:none;
+  padding:10px 2px;border-bottom:1px solid var(--line);
+  transition:color .18s ease,border-color .18s ease;
+}
+.partlabel.grouphead:hover{border-color:var(--key)}
+.partlabel.grouphead:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+.partlabel.grouphead .caret{margin-left:auto;font-weight:400;font-size:13px;line-height:1}
+.reveal.grouprev{grid-template-rows:0fr}
+.reveal.grouprev.open{grid-template-rows:1fr}
+.grouprev .grid{padding:12px 0 6px}
+/* ---------- clip links: click a title and the clip slides out ---------- */
+.grid.list{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+.cliprow{
+  width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+  gap:8px 12px;padding:14px 16px;text-align:left;cursor:pointer;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font:inherit;transition:border-color .18s ease;
+}
+.cliprow:hover{border-color:var(--key)}
+.cliprow:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.cliprow strong{
+  font-family:var(--display);font-stretch:110%;font-weight:800;
+  text-transform:uppercase;font-size:1.05rem;letter-spacing:.01em;
+}
+.cliprow .meta{
+  display:flex;align-items:baseline;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim);white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.cliprow .meta b{color:var(--key);font-weight:400}
+.cliplink.open > .cliprow{border-color:var(--key);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.cliplink.open > .reveal{grid-template-rows:1fr}
+.reveal > div{overflow:hidden;min-height:0}
+.revealpad{padding:10px 0 2px}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none}}
 .soon{
   grid-column:1/-1;margin:0;padding:28px 24px;
   border:1px dashed var(--line);border-radius:6px;
@@ -335,6 +374,8 @@ h2{
     <div class="grid work chars" id="char3d4Grid"></div>
     <p class="partlabel">05 · Rika <span id="char3d5Count"></span></p>
     <div class="grid work chars" id="char3d5Grid"></div>
+    <p class="partlabel">06 · Dullahan <span id="char3d6Count"></span></p>
+    <div class="grid work chars" id="char3d6Grid"></div>
     <h3 class="subhead">Others <span id="othersCount"></span></h3>
     <div class="grid work chars two" id="othersGrid"></div>
   </section>
@@ -493,6 +534,16 @@ const CHARS_3D_5 = [
   { title: "Big Rika: Left", tag: "Character animation", year: "2026", file: "videos/rk-big-left.mp4", poster: "videos/rk-big-left.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
   { title: "Big Rika: Right", tag: "Character animation", year: "2026", file: "videos/rk-big-right.mp4", poster: "videos/rk-big-right.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
   { title: "Big Rika: Get down", tag: "Character animation", year: "2026", file: "videos/rk-big-get-down.mp4", poster: "videos/rk-big-get-down.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
+];
+/* 06 = Dullahan (headless knight). Each clip runs every camera take of the move back to back,
+   ordered from the angle where the character reads clearest to the least clear. */
+const CHARS_3D_6 = [
+  { title: "Dullahan: Idle", tag: "Character animation", year: "2026", file: "videos/dl-idle.mp4", poster: "videos/dl-idle.jpg", youtube: "", link: "", ratio: "256 / 135" },
+  { title: "Dullahan: Normal attack", tag: "Character animation", year: "2026", file: "videos/dl-normal-atk.mp4", poster: "videos/dl-normal-atk.jpg", youtube: "", link: "", ratio: "256 / 135" },
+  { title: "Dullahan: Skill 1", tag: "Character animation", year: "2026", file: "videos/dl-skill-1.mp4", poster: "videos/dl-skill-1.jpg", youtube: "", link: "", ratio: "256 / 135" },
+  { title: "Dullahan: Skill 2", tag: "Character animation", year: "2026", file: "videos/dl-skill-2.mp4", poster: "videos/dl-skill-2.jpg", youtube: "", link: "", ratio: "256 / 135" },
+  { title: "Dullahan: Skill 3", tag: "Character animation", year: "2026", file: "videos/dl-skill-3.mp4", poster: "videos/dl-skill-3.jpg", youtube: "", link: "", ratio: "256 / 135" },
+  { title: "Dullahan: Dead", tag: "Character animation", year: "2026", file: "videos/dl-dead.mp4", poster: "videos/dl-dead.jpg", youtube: "", link: "", ratio: "256 / 135" }
 ];
 const CUTSCENES_WL = [
   { title: "Warlord: Cutscene", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene.mp4", poster: "videos/wl-cutscene.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
@@ -743,8 +794,42 @@ document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.targ
   });
 })();
 
-function fillWorks(list, gridId, countId, label) {
+function clipLink(w) {
+  const fig = el("figure", "cliplink");
+  const btn = el("button", "cliprow");
+  btn.type = "button";
+  const meta = el("div", "meta");
+  const state = el("b", "", "Watch \u25be");
+  meta.append(el("span", "", w.tag + " \u00b7 " + w.year), state);
+  btn.append(el("strong", "", w.title), meta);
+  btn.setAttribute("aria-expanded", "false");
+  const rev = el("div", "reveal");
+  const inner = el("div");
+  const pad = el("div", "revealpad");
+  inner.append(pad); rev.append(inner);
+  let built = false;
+  btn.addEventListener("click", () => {
+    if (!built) { built = true; pad.append(slot(w, "")); }
+    const open = !fig.classList.contains("open");
+    fig.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    state.textContent = open ? "Close \u25b4" : "Watch \u25be";
+    const v = pad.querySelector("video");
+    if (!v) return;
+    if (open) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        try { v.currentTime = 0; } catch (x) {}
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      }));
+    } else v.pause();
+  });
+  fig.append(btn, rev);
+  return fig;
+}
+
+function fillWorks(list, gridId, countId, label, collapse) {
   const grid = $(gridId);
+  if (collapse) grid.classList.add("list");
   if (!list.length) {
     if ($(countId)) $(countId).textContent = "00 / " + label;
     grid.append(el("p", "soon", "New work coming soon."));
@@ -752,6 +837,10 @@ function fillWorks(list, gridId, countId, label) {
   }
   if ($(countId)) $(countId).textContent =
     "01–" + String(list.length).padStart(2, "0") + " / " + label;
+  if (collapse) {
+    list.forEach((w) => grid.append(clipLink(w)));
+    return;
+  }
   list.forEach((w, i) => {
     const fig = el("figure");
     const cap = el("figcaption");
@@ -793,15 +882,63 @@ function fillWorks(list, gridId, countId, label) {
   if (list.length > 1 && (list.length - 1) % 2 === 1) grid.lastElementChild.classList.add("wide");
 }
 /* 3D characters play once instead of looping (delete this line to loop them again) */
-[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4, CHARS_3D_5].forEach((l) => l.forEach((w) => { w.loop = false; }));
+[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4, CHARS_3D_5, CHARS_3D_6].forEach((l) => l.forEach((w) => { w.loop = false; }));
 fillWorks(WORKS, "workGrid", "workCount", "3D archive");
-fillWorks(CHARS_3D, "char3dGrid", "char3dCount", "clips");
-fillWorks(CHARS_3D_2, "char3d2Grid", "char3d2Count", "clips");
-fillWorks(CHARS_3D_3, "char3d3Grid", "char3d3Count", "clips");
-fillWorks(CUTSCENES_WL, "char3d3cGrid", "char3d3cCount", "cutscenes");
-fillWorks(CHARS_3D_4, "char3d4Grid", "char3d4Count", "clips");
-fillWorks(CHARS_3D_5, "char3d5Grid", "char3d5Count", "clips");
-fillWorks(OTHERS, "othersGrid", "othersCount", "clips");
+fillWorks(CHARS_3D, "char3dGrid", "char3dCount", "clips", true);
+fillWorks(CHARS_3D_2, "char3d2Grid", "char3d2Count", "clips", true);
+fillWorks(CHARS_3D_3, "char3d3Grid", "char3d3Count", "clips", true);
+fillWorks(CUTSCENES_WL, "char3d3cGrid", "char3d3cCount", "cutscenes", true);
+fillWorks(CHARS_3D_4, "char3d4Grid", "char3d4Count", "clips", true);
+fillWorks(CHARS_3D_5, "char3d5Grid", "char3d5Count", "clips", true);
+fillWorks(CHARS_3D_6, "char3d6Grid", "char3d6Count", "clips", true);
+fillWorks(OTHERS, "othersGrid", "othersCount", "clips", true);
+/* each orange heading folds its own list of clip links */
+(function () {
+  const groups = [
+    ["char3dCount", ["char3dGrid"]],
+    ["char3d2Count", ["char3d2Grid"]],
+    ["char3d3cCount", ["char3d3cGrid", "char3d3Grid"]],
+    ["char3d4Count", ["char3d4Grid"]],
+    ["char3d5Count", ["char3d5Grid"]],
+    ["char3d6Count", ["char3d6Grid"]]
+  ];
+  groups.forEach(([countId, gridIds]) => {
+    const cnt = $(countId);
+    if (!cnt) return;
+    const lab = cnt.closest(".partlabel");
+    const grids = gridIds.map($).filter(Boolean);
+    if (!lab || !grids.length) return;
+    const rev = el("div", "reveal grouprev");
+    const inner = el("div");
+    rev.append(inner);
+    grids[0].parentNode.insertBefore(rev, grids[0]);
+    grids.forEach((g) => inner.append(g));
+    const caret = el("b", "caret", "\u25be");
+    lab.append(caret);
+    lab.classList.add("grouphead");
+    lab.setAttribute("role", "button");
+    lab.setAttribute("aria-expanded", "false");
+    lab.tabIndex = 0;
+    const toggle = () => {
+      const open = !lab.classList.contains("open");
+      lab.classList.toggle("open", open);
+      rev.classList.toggle("open", open);
+      lab.setAttribute("aria-expanded", open ? "true" : "false");
+      caret.textContent = open ? "\u25b4" : "\u25be";
+      if (open) return;
+      inner.querySelectorAll("video").forEach((v) => v.pause());
+      inner.querySelectorAll("figure.cliplink.open").forEach((f) => {
+        f.classList.remove("open");
+        const b = f.querySelector(".meta b"); if (b) b.textContent = "Watch \u25be";
+        const bt = f.querySelector("button.cliprow"); if (bt) bt.setAttribute("aria-expanded", "false");
+      });
+    };
+    lab.addEventListener("click", toggle);
+    lab.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+  });
+})();
 fillWorks(WORKS_2D, "work2dGrid", "work2dCount", "2D archive");
 fillWorks(TEAM_3D, "team3dGrid", "team3dCount", "3D team");
 fillWorks(TEAM_2D, "team2dGrid", "team2dCount", "2D team");
