@@ -374,7 +374,8 @@ h2{
     <div class="grid work chars" id="char3d4Grid"></div>
     <p class="partlabel">05 · Rika <span id="char3d5Count"></span></p>
     <div class="grid work chars" id="char3d5Grid"></div>
-    <p class="partlabel">06 · Dullahan <span id="char3d6Count"></span></p>
+    <p class="partlabel">06 · Dullahan cutscene <span id="char3d6cCount"></span></p>
+    <div class="grid work chars two" id="char3d6cGrid"></div>
     <div class="grid work chars" id="char3d6Grid"></div>
     <h3 class="subhead">Others <span id="othersCount"></span></h3>
     <div class="grid work chars two" id="othersGrid"></div>
@@ -460,10 +461,11 @@ const SITE = {
 };
 
 const WORKS = [
+  { title: "Venom", tag: "Fan animation", year: "2026", file: "videos/venom-01.mp4", poster: "videos/venom-01.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1cAbHjH5Zc/" }, { label: "Instagram", url: "https://www.instagram.com/reel/DYKPvDDhnuu/" }] },
+  { title: "Beldia: Sword and Shadow", tag: "Cinematic", year: "2026", file: "videos/beldia.mp4", poster: "videos/beldia.jpg", youtube: "", link: "", ratio: "48 / 25" },
   { title: "Frozen Blacksteel Warlord", tag: "Boss cutscene", year: "2026", file: "videos/frozen-blacksteel.mp4", poster: "videos/frozen-blacksteel.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1EJGtosaQj/" }] },
   { title: "3D1 Final", tag: "Cinematic", year: "2026", file: "videos/3d1-final.mp4", poster: "videos/3d1-final.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1K6UWHcnDh/" }] },
   { title: "Rika Cutscene", tag: "Roblox cutscene", year: "2026", file: "videos/rika-cutscene.mp4", poster: "videos/rika-cutscene.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1HmYMzbTRY/" }] },
-  { title: "Venom", tag: "Fan animation", year: "2026", file: "videos/venom-01.mp4", poster: "videos/venom-01.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/v/1cAbHjH5Zc/" }, { label: "Instagram", url: "https://www.instagram.com/reel/DYKPvDDhnuu/" }] },
   { title: "Jinx: Facial acting", tag: "Fan animation", year: "2026", file: "videos/jinx-02.mp4", poster: "videos/jinx-02.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/p/1GrGJ8uyBG/" }, { label: "Instagram", url: "https://www.instagram.com/p/DW6fXA3EQJK/" }] },
   { title: "Jinx: Top-down shot", tag: "Fan animation", year: "2026", file: "videos/jinx-03.mp4", poster: "videos/jinx-03.jpg", youtube: "", link: "", links: [{ label: "Facebook", url: "https://www.facebook.com/share/p/1GrGJ8uyBG/" }, { label: "Instagram", url: "https://www.instagram.com/p/DW6fXA3EQJK/" }] }
 ];
@@ -537,6 +539,11 @@ const CHARS_3D_5 = [
 ];
 /* 06 = Dullahan (headless knight). Each clip runs every camera take of the move back to back,
    ordered from the angle where the character reads clearest to the least clear. */
+/* the Dullahan's own cutscene: the finished Beldia film, same clip as the Personal 3D work card. */
+const CUTSCENES_DL = [
+  { title: "Dullahan: Sword and Shadow", tag: "Cutscene", year: "2026", file: "videos/beldia.mp4", poster: "videos/beldia.jpg", youtube: "", link: "", ratio: "48 / 25" }
+];
+
 const CHARS_3D_6 = [
   { title: "Dullahan: Idle", tag: "Character animation", year: "2026", file: "videos/dl-idle.mp4", poster: "videos/dl-idle.jpg", youtube: "", link: "", ratio: "256 / 135" },
   { title: "Dullahan: Normal attack", tag: "Character animation", year: "2026", file: "videos/dl-normal-atk.mp4", poster: "videos/dl-normal-atk.jpg", youtube: "", link: "", ratio: "256 / 135" },
@@ -546,8 +553,8 @@ const CHARS_3D_6 = [
   { title: "Dullahan: Dead", tag: "Character animation", year: "2026", file: "videos/dl-dead.mp4", poster: "videos/dl-dead.jpg", youtube: "", link: "", ratio: "256 / 135" }
 ];
 const CUTSCENES_WL = [
-  { title: "Warlord: Cutscene", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene.mp4", poster: "videos/wl-cutscene.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
-  { title: "Warlord: Cutscene (all render)", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene-render.mp4", poster: "videos/wl-cutscene-render.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
+  { title: "Warlord: Cutscene (all render)", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene-render.mp4", poster: "videos/wl-cutscene-render.jpg", youtube: "", link: "", ratio: "1920 / 1012" },
+  { title: "Warlord: Cutscene", tag: "Cutscene", year: "2026", file: "videos/wl-cutscene.mp4", poster: "videos/wl-cutscene.jpg", youtube: "", link: "", ratio: "1920 / 1012" }
 ];
 
 /* Others: animation tests and rigs that don't belong to a character above. Same format as above. */
@@ -882,7 +889,7 @@ function fillWorks(list, gridId, countId, label, collapse) {
   if (list.length > 1 && (list.length - 1) % 2 === 1) grid.lastElementChild.classList.add("wide");
 }
 /* 3D characters play once instead of looping (delete this line to loop them again) */
-[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4, CHARS_3D_5, CHARS_3D_6].forEach((l) => l.forEach((w) => { w.loop = false; }));
+[CHARS_3D, CHARS_3D_2, CHARS_3D_3, CUTSCENES_WL, CHARS_3D_4, CHARS_3D_5, CHARS_3D_6, CUTSCENES_DL].forEach((l) => l.forEach((w) => { w.loop = false; }));
 fillWorks(WORKS, "workGrid", "workCount", "3D archive");
 fillWorks(CHARS_3D, "char3dGrid", "char3dCount", "clips", true);
 fillWorks(CHARS_3D_2, "char3d2Grid", "char3d2Count", "clips", true);
@@ -891,6 +898,7 @@ fillWorks(CUTSCENES_WL, "char3d3cGrid", "char3d3cCount", "cutscenes", true);
 fillWorks(CHARS_3D_4, "char3d4Grid", "char3d4Count", "clips", true);
 fillWorks(CHARS_3D_5, "char3d5Grid", "char3d5Count", "clips", true);
 fillWorks(CHARS_3D_6, "char3d6Grid", "char3d6Count", "clips", true);
+fillWorks(CUTSCENES_DL, "char3d6cGrid", "char3d6cCount", "cutscenes", true);
 fillWorks(OTHERS, "othersGrid", "othersCount", "clips", true);
 /* each orange heading folds its own list of clip links */
 (function () {
@@ -900,7 +908,7 @@ fillWorks(OTHERS, "othersGrid", "othersCount", "clips", true);
     ["char3d3cCount", ["char3d3cGrid", "char3d3Grid"]],
     ["char3d4Count", ["char3d4Grid"]],
     ["char3d5Count", ["char3d5Grid"]],
-    ["char3d6Count", ["char3d6Grid"]]
+    ["char3d6cCount", ["char3d6cGrid", "char3d6Grid"]]
   ];
   groups.forEach(([countId, gridIds]) => {
     const cnt = $(countId);
